@@ -1,0 +1,13 @@
+#BlueJ class context
+comment0.target=MyLinkedList
+comment1.params=data
+comment1.target=void\ append(java.lang.Comparable)
+comment2.params=threshold
+comment2.target=MyLinkedList\ getFiltered(java.lang.Comparable)
+comment3.params=
+comment3.target=java.lang.Comparable\ getMax()
+comment4.params=
+comment4.target=java.lang.Comparable\ getMin()
+comment5.params=
+comment5.target=java.lang.String\ toString()
+numComments=6
