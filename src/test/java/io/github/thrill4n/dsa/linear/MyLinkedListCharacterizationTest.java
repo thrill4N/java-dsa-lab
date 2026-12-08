@@ -13,20 +13,20 @@ class MyLinkedListCharacterizationTest {
     @Test
     @DisplayName("filters strictly greater elements in insertion order")
     void filtersStrictlyGreaterElementsInOrder() {
-        SinglyLinkedList<Numbers> list = new SinglyLinkedList<>();
+        SinglyLinkedList<Integer> list = new SinglyLinkedList<>();
         for (int value : new int[] {0, 1, 2, 6, 5, 8, 4, 10}) {
-            list.append(new Numbers(value));
+            list.append(value);
         }
 
-        assertEquals("[6, 8, 10]", list.getFiltered(new Numbers(5)).toString());
+        assertEquals("[6, 8, 10]", list.getFiltered(5).toString());
     }
 
     @Test
     @DisplayName("reports null extrema and an empty filtered list for an empty list")
     void emptyListReturnsNullExtrema() {
-        SinglyLinkedList<Numbers> list = new SinglyLinkedList<>();
+        SinglyLinkedList<Integer> list = new SinglyLinkedList<>();
 
-        assertEquals("[]", list.getFiltered(new Numbers(5)).toString());
+        assertEquals("[]", list.getFiltered(5).toString());
         assertTrue(list.getMax().isEmpty());
         assertTrue(list.getMin().isEmpty());
         assertEquals("[]", list.toString());
@@ -35,34 +35,34 @@ class MyLinkedListCharacterizationTest {
     @Test
     @DisplayName("preserves repeated equal values")
     void preservesRepeatedValues() {
-        SinglyLinkedList<Numbers> list = new SinglyLinkedList<>();
-        list.append(new Numbers(7));
-        list.append(new Numbers(7));
-        list.append(new Numbers(7));
+        SinglyLinkedList<Integer> list = new SinglyLinkedList<>();
+        list.append(7);
+        list.append(7);
+        list.append(7);
 
-        assertEquals("[7, 7, 7]", list.getFiltered(new Numbers(5)).toString());
-        assertEquals("7", list.getMax().orElseThrow().toString());
-        assertEquals("7", list.getMin().orElseThrow().toString());
+        assertEquals("[7, 7, 7]", list.getFiltered(5).toString());
+        assertEquals(7, list.getMax().orElseThrow());
+        assertEquals(7, list.getMin().orElseThrow());
     }
 
     @Test
     @DisplayName("filters an all-below list to empty")
     void filtersAllBelowValues() {
-        SinglyLinkedList<Numbers> list = new SinglyLinkedList<>();
-        list.append(new Numbers(1));
-        list.append(new Numbers(2));
-        list.append(new Numbers(3));
+        SinglyLinkedList<Integer> list = new SinglyLinkedList<>();
+        list.append(1);
+        list.append(2);
+        list.append(3);
 
-        assertEquals("[]", list.getFiltered(new Numbers(5)).toString());
-        assertEquals("3", list.getMax().orElseThrow().toString());
-        assertEquals("1", list.getMin().orElseThrow().toString());
+        assertEquals("[]", list.getFiltered(5).toString());
+        assertEquals(3, list.getMax().orElseThrow());
+        assertEquals(1, list.getMin().orElseThrow());
     }
 
     @Test
     @DisplayName("rejects null elements and thresholds without changing the list")
     void rejectsNullInputsWithoutChangingTheList() {
-        SinglyLinkedList<Numbers> list = new SinglyLinkedList<>();
-        list.append(new Numbers(1));
+        SinglyLinkedList<Integer> list = new SinglyLinkedList<>();
+        list.append(1);
 
         assertThrows(NullPointerException.class, () -> list.append(null));
         assertThrows(NullPointerException.class, () -> list.getFiltered(null));
