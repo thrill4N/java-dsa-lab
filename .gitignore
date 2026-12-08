@@ -1,0 +1,16 @@
+target/
+.local-tools/
+
+*.class
+*.ctxt
+*.bluej
+package.bluej
+.DS_Store
+*.log
+
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
