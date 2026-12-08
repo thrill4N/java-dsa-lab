@@ -1,6 +1,15 @@
 package io.github.thrill4n.dsa.linear;
 
 public class MyLinkedList<E extends Comparable<E>> {
+    private static final class Node<E> {
+        private final E data;
+        private Node<E> next;
+
+        private Node(E data) {
+            this.data = data;
+        }
+    }
+
     private Node<E> head;
 
     public void append(E data) {
