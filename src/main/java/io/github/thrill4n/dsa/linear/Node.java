@@ -1,3 +1,5 @@
+package io.github.thrill4n.dsa.linear;
+
 public class Node<E> {
     E data;
     Node<E> next;

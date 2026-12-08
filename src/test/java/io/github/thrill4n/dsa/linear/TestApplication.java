@@ -1,3 +1,5 @@
+package io.github.thrill4n.dsa.linear;
+
 public class TestApplication {
     public static void main(String[] args) {
         System.out.println("=== Test Case 1: Regular Case ===");

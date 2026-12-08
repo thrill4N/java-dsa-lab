@@ -1,3 +1,5 @@
+package io.github.thrill4n.dsa.linear;
+
 public class Numbers extends MyLinkedList<Numbers> implements Comparable<Numbers> {
     private int number;
 

@@ -1,3 +1,5 @@
+package io.github.thrill4n.dsa.linear;
+
 public class MyLinkedList<E extends Comparable<E>> {
     private Node<E> head;
 
