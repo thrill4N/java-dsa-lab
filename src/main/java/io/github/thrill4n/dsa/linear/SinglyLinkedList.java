@@ -1,6 +1,6 @@
 package io.github.thrill4n.dsa.linear;
 
-public class SinglyLinkedList<E extends Comparable<? super E>> {
+public final class SinglyLinkedList<E extends Comparable<? super E>> {
     private static final class Node<E> {
         private final E data;
         private Node<E> next;
@@ -11,18 +11,19 @@ public class SinglyLinkedList<E extends Comparable<? super E>> {
     }
 
     private Node<E> head;
+    private Node<E> tail;
+    private int size;
 
     public void append(E data) {
-        Node<E> newNode = new Node<>(data);
-        if (head == null) {
-            head = newNode;
-        } else {
-            Node<E> current = head;
-            while (current.next != null) {
-                current = current.next;
-            }
-            current.next = newNode;
-        }
+        appendNode(data);
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
     }
 
     public SinglyLinkedList<E> getFiltered(E threshold) {
@@ -30,7 +31,7 @@ public class SinglyLinkedList<E extends Comparable<? super E>> {
         Node<E> current = head;
         while (current != null) {
             if (current.data.compareTo(threshold) > 0) {
-                filteredList.append(current.data);
+                filteredList.appendNode(current.data);
             }
             current = current.next;
         }
@@ -74,5 +75,30 @@ public class SinglyLinkedList<E extends Comparable<? super E>> {
         }
         sb.append("]");
         return sb.toString();
+    }
+
+    private void appendNode(E data) {
+        Node<E> newNode = new Node<>(data);
+        if (tail == null) {
+            head = newNode;
+        } else {
+            tail.next = newNode;
+        }
+        tail = newNode;
+        size++;
+    }
+
+    boolean invariantsHold() {
+        if ((head == null) != (tail == null) || (head == null) != (size == 0)) {
+            return false;
+        }
+
+        int nodeCount = 0;
+        Node<E> last = null;
+        for (Node<E> current = head; current != null; current = current.next) {
+            nodeCount++;
+            last = current;
+        }
+        return nodeCount == size && last == tail && (tail == null || tail.next == null);
     }
 }
