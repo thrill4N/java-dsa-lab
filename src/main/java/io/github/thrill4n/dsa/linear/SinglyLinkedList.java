@@ -1,6 +1,6 @@
 package io.github.thrill4n.dsa.linear;
 
-public class MyLinkedList<E extends Comparable<E>> {
+public class SinglyLinkedList<E extends Comparable<? super E>> {
     private static final class Node<E> {
         private final E data;
         private Node<E> next;
@@ -25,8 +25,8 @@ public class MyLinkedList<E extends Comparable<E>> {
         }
     }
 
-    public MyLinkedList<E> getFiltered(E threshold) {
-        MyLinkedList<E> filteredList = new MyLinkedList<>();
+    public SinglyLinkedList<E> getFiltered(E threshold) {
+        SinglyLinkedList<E> filteredList = new SinglyLinkedList<>();
         Node<E> current = head;
         while (current != null) {
             if (current.data.compareTo(threshold) > 0) {

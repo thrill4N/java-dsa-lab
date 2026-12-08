@@ -6,13 +6,13 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-@DisplayName("MyLinkedList characterization")
+@DisplayName("SinglyLinkedList characterization")
 class MyLinkedListCharacterizationTest {
 
     @Test
     @DisplayName("filters strictly greater elements in insertion order")
     void filtersStrictlyGreaterElementsInOrder() {
-        MyLinkedList<Numbers> list = new MyLinkedList<>();
+        SinglyLinkedList<Numbers> list = new SinglyLinkedList<>();
         for (int value : new int[] {0, 1, 2, 6, 5, 8, 4, 10}) {
             list.append(new Numbers(value));
         }
@@ -23,7 +23,7 @@ class MyLinkedListCharacterizationTest {
     @Test
     @DisplayName("reports null extrema and an empty filtered list for an empty list")
     void emptyListReturnsNullExtrema() {
-        MyLinkedList<Numbers> list = new MyLinkedList<>();
+        SinglyLinkedList<Numbers> list = new SinglyLinkedList<>();
 
         assertEquals("[]", list.getFiltered(new Numbers(5)).toString());
         assertNull(list.getMax());
@@ -34,7 +34,7 @@ class MyLinkedListCharacterizationTest {
     @Test
     @DisplayName("preserves repeated equal values")
     void preservesRepeatedValues() {
-        MyLinkedList<Numbers> list = new MyLinkedList<>();
+        SinglyLinkedList<Numbers> list = new SinglyLinkedList<>();
         list.append(new Numbers(7));
         list.append(new Numbers(7));
         list.append(new Numbers(7));
@@ -47,7 +47,7 @@ class MyLinkedListCharacterizationTest {
     @Test
     @DisplayName("filters an all-below list to empty")
     void filtersAllBelowValues() {
-        MyLinkedList<Numbers> list = new MyLinkedList<>();
+        SinglyLinkedList<Numbers> list = new SinglyLinkedList<>();
         list.append(new Numbers(1));
         list.append(new Numbers(2));
         list.append(new Numbers(3));
