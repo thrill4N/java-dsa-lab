@@ -1,5 +1,7 @@
 package io.github.thrill4n.dsa.linear;
 
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -8,7 +10,7 @@ import java.util.Optional;
  *
  * @param <E> element type, comparable to itself or one of its supertypes
  */
-public final class SinglyLinkedList<E extends Comparable<? super E>> {
+public final class SinglyLinkedList<E extends Comparable<? super E>> implements Iterable<E> {
     private static final class Node<E> {
         private final E data;
         private Node<E> next;
@@ -120,6 +122,36 @@ public final class SinglyLinkedList<E extends Comparable<? super E>> {
             current = current.next;
         }
         return Optional.of(min);
+    }
+
+    /**
+     * Returns an iterator over this list in insertion order.
+     *
+     * <p>Each step takes O(1) time. The iterator does not support removal and
+     * is not fail-fast; behaviour after structural modification is unspecified.
+     *
+     * @return an iterator over the elements
+     */
+    @Override
+    public Iterator<E> iterator() {
+        return new Iterator<>() {
+            private Node<E> next = head;
+
+            @Override
+            public boolean hasNext() {
+                return next != null;
+            }
+
+            @Override
+            public E next() {
+                if (next == null) {
+                    throw new NoSuchElementException();
+                }
+                E value = next.data;
+                next = next.next;
+                return value;
+            }
+        };
     }
 
     /**
